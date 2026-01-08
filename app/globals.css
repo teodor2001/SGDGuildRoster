@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #e6e6fa 100%);
+  --text-main: #4a4a4a;
+  --text-muted: #6c757d;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --input-bg: #fff;
+  --input-text: #495057;
+  --input-border: #ced4da;
+  --btn-pink-bg: #d63384;
+  --btn-pink-text: #fff;
+  --table-header-color: #6b21a8;
+  --table-row-hover: rgba(0,0,0,0.05);
+}
+
+[data-theme='dark'] {
+  --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  --text-main: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --glass-bg: rgba(20, 20, 35, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --input-text: #fff;
+  --input-border: rgba(255, 255, 255, 0.1);
+  --btn-pink-bg: #f472b6;
+  --btn-pink-text: #000;
+  --table-header-color: #c084fc;
+  --table-row-hover: rgba(255,255,255,0.05);
+}
+
+body {
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  color: var(--text-main);
+  transition: background 0.5s ease;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+.form-control-dynamic {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--input-text);
+}
+.form-control-dynamic:focus {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border-color: #c084fc;
+  box-shadow: 0 0 0 0.25rem rgba(192, 132, 252, 0.25);
+}
+.form-control-dynamic::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control-dynamic option {
+  background-color: #333;
+  color: white;
+}
+:root .form-control-dynamic option {
+  background-color: #fff;
+  color: #333;
+}
+
+.btn-theme-toggle {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  backdrop-filter: blur(5px);
+}
+.btn-theme-toggle:hover {
+  background-color: var(--btn-pink-bg);
+  color: white;
+}
+
+.btn-dynamic-pink {
+  background-color: var(--btn-pink-bg);
+  color: var(--btn-pink-text);
+  font-weight: bold;
+  border: none;
+}
+.btn-dynamic-pink:hover {
+  filter: brightness(1.1);
+  color: var(--btn-pink-text);
+}
+
+.text-dynamic-header {
+  color: var(--table-header-color);
+}
+.text-dynamic-muted {
+  color: var(--text-muted);
+}
